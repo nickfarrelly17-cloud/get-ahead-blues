@@ -21,6 +21,7 @@
     --yellow:  #B45309;
     --red:     #DC2626;
     --purple:  #7C6FE0;
+    --navy:    #1B3A5C;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -466,6 +467,72 @@
     letter-spacing: 0.5px; padding: 4px 2px;
   }
 
+  /* ── OPPOSING HITTERS / OPP LINEUP ────────── */
+  .lineup-slot.opp-slot { border-left: 4px solid var(--navy); }
+  .opp-slot-name-row {
+    display: flex; align-items: center; gap: 8px;
+    margin: 10px 0 8px; flex-wrap: wrap;
+  }
+  .opp-name-highlight {
+    font-family: 'Bebas Neue', sans-serif; font-size: 19px; letter-spacing: 1px;
+  }
+  .opp-num-badge {
+    font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted);
+    background: var(--card2); border: 1px solid var(--border);
+    padding: 2px 7px; border-radius: 4px;
+  }
+  .opp-bats-badge {
+    font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted);
+    background: var(--card2); border: 1px solid var(--border);
+    padding: 2px 8px; border-radius: 4px;
+  }
+  .opp-notes { display: flex; flex-direction: column; gap: 6px; }
+  .opp-note {
+    font-family: 'DM Mono', monospace; font-size: 12px; line-height: 1.5;
+    padding: 8px 12px; border-radius: 6px; background: var(--card2);
+    border-left: 3px solid var(--muted); color: var(--text);
+  }
+  .opp-note.attack { border-left-color: var(--green); }
+  .opp-note.avoid  { border-left-color: var(--red); }
+  .opp-note-empty {
+    font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── OPPOSING PITCHERS ─────────────────────── */
+  .opp-pitcher-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-left: 4px solid var(--navy);
+    border-radius: 10px; padding: 16px; margin-bottom: 10px;
+    box-shadow: 0 1px 2px rgba(20,40,70,0.03);
+  }
+  .opp-throws-badge {
+    font-family: 'Bebas Neue', sans-serif; font-size: 13px;
+    padding: 3px 9px; border-radius: 4px;
+    background: rgba(46,134,214,0.12); color: var(--blue);
+    border: 1px solid rgba(46,134,214,0.3);
+  }
+  .opp-throws-badge.lhp { background: rgba(124,111,224,0.12); color: var(--purple); border-color: rgba(124,111,224,0.3); }
+  .opp-top-note {
+    margin-top: 10px;
+    background: var(--blue-lt); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 13px;
+    font-family: 'DM Mono', monospace; font-size: 12px; color: var(--sub); line-height: 1.5;
+  }
+  .opp-pitchmix-line {
+    margin-top: 10px; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--sub); line-height: 1.6;
+  }
+  .opp-pitchmix-label {
+    font-size: 9px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase;
+    margin-right: 8px;
+  }
+  .opp-bullet-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .opp-bullet-item {
+    font-family: 'DM Mono', monospace; font-size: 11.5px; color: var(--sub); line-height: 1.5;
+    padding-left: 12px; position: relative;
+  }
+  .opp-bullet-item::before { content: '•'; position: absolute; left: 0; color: var(--muted); }
+
   /* ── EMPTY / PLACEHOLDER STATE ───────────── */
   .placeholder {
     text-align: center; padding: 60px 20px;
@@ -502,9 +569,12 @@
   <button class="tab active" onclick="showPage('hitters', this)">Hitters</button>
   <button class="tab"        onclick="showPage('pitchers', this)">Pitchers</button>
   <button class="tab"        onclick="showPage('leverage', this)">Leverage</button>
+  <button class="tab"        onclick="showPage('hhi', this)">HHI</button>
   <button class="tab"        onclick="showPage('backstop', this)">Backstop+</button>
   <button class="tab"        onclick="showPage('park', this)">Park Factor</button>
   <button class="tab"        onclick="showPage('lineup', this)">Lineup</button>
+  <button class="tab"        onclick="showPage('opplineup', this)">Opp. Lineup</button>
+  <button class="tab"        onclick="showPage('opppitchers', this)">Opp. Pitchers</button>
 </div>
 
 <!-- ════════════════ HITTERS ════════════════ -->
@@ -570,6 +640,14 @@
   <div id="leverage-list"></div>
 </div>
 
+<!-- ════════════════ HHI ════════════════ -->
+<div id="page-hhi" class="page main">
+  <div class="section-title">HHI</div>
+  <div class="section-sub">Arsenal concentration — 2026</div>
+  <div class="bs-note">HHI measures how concentrated a pitcher's arsenal value is. Lower HHI means value is spread across multiple pitches; higher HHI means greater reliance on one or two pitches. Value Share is the percentage of a pitcher's total arsenal value contributed by each individual pitch.</div>
+  <div id="hhi-list"></div>
+</div>
+
 <!-- ════════════════ BACKSTOP+ ════════════════ -->
 <div id="page-backstop" class="page main">
   <div class="section-title">Backstop+</div>
@@ -600,6 +678,24 @@
   <div class="section-title">Lineup Builder</div>
   <div class="section-sub">Plug in hitters — get matchup notes per slot</div>
   <div id="lineup-slots"></div>
+</div>
+
+<!-- ════════════════ OPPOSING LINEUP ════════════════ -->
+<div id="page-opplineup" class="page main">
+  <div class="section-title">Opposing Lineup</div>
+  <div class="section-sub" id="opplineup-sub">Newport — plug in their lineup, get scouting notes per slot</div>
+  <div id="opplineup-slots"></div>
+</div>
+
+<!-- ════════════════ OPPOSING PITCHERS ════════════════ -->
+<div id="page-opppitchers" class="page main">
+  <div class="section-title">Opposing Pitchers</div>
+  <div class="section-sub" id="opppitchers-sub">Newport — pitch mix, tendencies &amp; splits</div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" id="opppitchers-search" type="text" placeholder="Search pitcher..." oninput="renderOppPitchers()">
+  </div>
+  <div id="opppitchers-list"></div>
 </div>
 
 <script>
@@ -776,136 +872,6 @@ const hitters2026 = [
 ];
 const pitchers2026 = [
 {
-  'name': 'Thomas Galusha',
-  'fbPct': 0.83,
-  'bbPct': 0.16,
-  'ofsPct': 0.01,
-  'firstPitch': 'FB (84%)',
-  'twoStrikes': 'FB (84%)',
-  'pitcherAhead': 'FB (77%)',
-  'hitterAhead': 'FB (81%)',
-  'risp': 'FB (89%)',
-  'pitchDetails': {'FB':{'strike':0.6, 'avg':0.034, 'ops':0.234, 'chase':0.23, 'whiff':0.42}, 'BB':{'strike':0.46, 'avg':1.0, 'ops':2.0, 'chase':0.07, 'whiff':0.0}},
-  'rhhAvg': 0.0,
-  'rhhOps': 0.2,
-  'rhhChase': 0.23,
-  'rhhWhiff': 0.32,
-  'rhhStrike': 0.54,
-  'rhhK': 6.0,
-  'rhhFp': 4.0,
-  'lhhAvg': 0.143,
-  'lhhOps': 0.393,
-  'lhhChase': 0.15,
-  'lhhWhiff': 0.5,
-  'lhhStrike': 0.61,
-  'lhhK': 7.0,
-  'lhhFp': 2.0
-},
-{
-  'name': 'Noah Terzo',
-  'fbPct': 0.6,
-  'bbPct': 0.34,
-  'ofsPct': 0.06,
-  'firstPitch': 'FB (80%)',
-  'twoStrikes': 'SL (45%)',
-  'pitcherAhead': 'SL (63%)',
-  'hitterAhead': 'FB (69%)',
-  'risp': 'FB (61%)',
-  'pitchDetails': {'FB':{'strike':0.63, 'avg':0.667, 'ops':1.658, 'chase':0.5, 'whiff':0.13}, 'BB':{'strike':0.5, 'avg':0.5, 'ops':1.0, 'chase':0.0, 'whiff':0.22}, 'OFS':{'strike':0.4, 'avg':0.0, 'ops':0.0, 'chase':0.0, 'whiff':0.5}},
-  'rhhAvg': 0.455,
-  'rhhOps': 1.083,
-  'rhhChase': 0.38,
-  'rhhWhiff': 0.17,
-  'rhhStrike': 0.61,
-  'rhhK': 1.0,
-  'rhhFp': 2.0,
-  'lhhAvg': 0.429,
-  'lhhOps': 1.127,
-  'lhhChase': 0.0,
-  'lhhWhiff': 0.14,
-  'lhhStrike': 0.56,
-  'lhhK': 1.0,
-  'lhhFp': 2.0
-},
-{
-  'name': 'Torin Kassebaum',
-  'fbPct': 0.32,
-  'bbPct': 0.64,
-  'ofsPct': 0.04,
-  'firstPitch': 'CB (63%)',
-  'twoStrikes': 'CB (75%)',
-  'pitcherAhead': 'CB (67%)',
-  'hitterAhead': 'SL (42%)',
-  'risp': 'CB (75%)',
-  'pitchDetails': {'FB':{'strike':0.58, 'avg':0.333, 'ops':0.762, 'chase':0.0, 'whiff':0.1}, 'BB':{'strike':0.56, 'avg':0.5, 'ops':1.571, 'chase':0.0, 'whiff':0.25}},
-  'rhhAvg': 0.284,
-  'rhhOps': 0.828,
-  'rhhChase': 0.25,
-  'rhhWhiff': 0.13,
-  'rhhStrike': 0.67,
-  'rhhK': 22.0,
-  'rhhFp': 24.0,
-  'lhhAvg': 0.22,
-  'lhhOps': 0.629,
-  'lhhChase': 0.25,
-  'lhhWhiff': 0.19,
-  'lhhStrike': 0.66,
-  'lhhK': 11.0,
-  'lhhFp': 10.0
-},
-{
-  'name': 'James Mulvaney',
-  'fbPct': 0.56,
-  'bbPct': 0.43,
-  'ofsPct': 0.01,
-  'firstPitch': 'FB (70%)',
-  'twoStrikes': 'SL (68%)',
-  'pitcherAhead': 'SL (64%)',
-  'hitterAhead': 'FB (83%)',
-  'risp': 'FB (57%)',
-  'pitchDetails': {'FB':{'strike':0.62, 'avg':0.316, 'ops':0.749, 'chase':0.2, 'whiff':0.22}, 'BB':{'strike':0.69, 'avg':0.238, 'ops':0.606, 'chase':0.38, 'whiff':0.34}},
-  'rhhAvg': 0.19,
-  'rhhOps': 0.513,
-  'rhhChase': 0.39,
-  'rhhWhiff': 0.41,
-  'rhhStrike': 0.75,
-  'rhhK': 9.0,
-  'rhhFp': 1.0,
-  'lhhAvg': 0.368,
-  'lhhOps': 0.85,
-  'lhhChase': 0.22,
-  'lhhWhiff': 0.16,
-  'lhhStrike': 0.58,
-  'lhhK': 3.0,
-  'lhhFp': 2.0
-},
-{
-  'name': 'Ryan Sheehy',
-  'fbPct': 0.45,
-  'bbPct': 0.49,
-  'ofsPct': 0.06,
-  'firstPitch': 'FB (43%)',
-  'twoStrikes': 'FB (44%)',
-  'pitcherAhead': 'FB (50%)',
-  'hitterAhead': 'SL (50%)',
-  'risp': 'FB (43%)',
-  'pitchDetails': {'FB':{'strike':0.61, 'avg':0.429, 'ops':1.171, 'chase':0.2, 'whiff':0.36}, 'BB':{'strike':0.64, 'avg':0.2, 'ops':0.733, 'chase':0.5, 'whiff':0.5}},
-  'rhhAvg': 0.414,
-  'rhhOps': 1.431,
-  'rhhChase': 0.2,
-  'rhhWhiff': 0.35,
-  'rhhStrike': 0.6,
-  'rhhK': 11.0,
-  'rhhFp': 5.0,
-  'lhhAvg': 0.5,
-  'lhhOps': 1.111,
-  'lhhChase': 0.2,
-  'lhhWhiff': 0.19,
-  'lhhStrike': 0.57,
-  'lhhK': 5.0,
-  'lhhFp': 4.0
-},
-{
   'name': 'Mason Hebert',
   'fbPct': 0.42,
   'bbPct': 0.58,
@@ -932,30 +898,108 @@ const pitchers2026 = [
   'lhhFp': 17.0
 },
 {
-  'name': 'Jonas Aponick',
-  'fbPct': 0.51,
-  'bbPct': 0.2,
-  'ofsPct': 0.28,
-  'firstPitch': 'FB (59%)',
-  'twoStrikes': 'FB (46%)',
-  'pitcherAhead': 'CH (36%)',
-  'hitterAhead': 'FB (60%)',
-  'risp': 'FB (48%)',
-  'pitchDetails': {'FB':{'strike':0.59, 'avg':0.1, 'ops':0.282, 'chase':0.0, 'whiff':0.44}, 'BB':{'strike':0.5, 'avg':1.0, 'ops':2.0, 'chase':0.0, 'whiff':0.0}, 'OFS':{'strike':0.4, 'avg':0.0, 'ops':1.0, 'chase':0.0, 'whiff':0.33}},
-  'rhhAvg': 0.263,
-  'rhhOps': 0.823,
-  'rhhChase': 0.25,
-  'rhhWhiff': 0.25,
-  'rhhStrike': 0.57,
+  'name': 'Liam Diehl',
+  'fbPct': 0.6,
+  'bbPct': 0.32,
+  'ofsPct': 0.08,
+  'firstPitch': 'FB (47%)',
+  'twoStrikes': 'FB (50%)',
+  'pitcherAhead': 'FB (35%)',
+  'hitterAhead': 'FB (67%)',
+  'risp': 'FB (51%)',
+  'pitchDetails': {'FB':{'strike':0.66, 'avg':0.273, 'ops':0.655, 'chase':0.27, 'whiff':0.26}, 'BB':{'strike':0.55, 'avg':0.25, 'ops':0.742, 'chase':0.28, 'whiff':0.41}, 'OFS':{'strike':0.38, 'avg':0.333, 'ops':0.666, 'chase':0.15, 'whiff':0.13}},
+  'rhhAvg': 0.182,
+  'rhhOps': 0.589,
+  'rhhChase': 0.27,
+  'rhhWhiff': 0.37,
+  'rhhStrike': 0.6,
+  'rhhK': 14.0,
+  'rhhFp': 5.0,
+  'lhhAvg': 0.353,
+  'lhhOps': 0.774,
+  'lhhChase': 0.24,
+  'lhhWhiff': 0.21,
+  'lhhStrike': 0.61,
+  'lhhK': 6.0,
+  'lhhFp': 4.0
+},
+{
+  'name': 'Frank Spirito',
+  'fbPct': 0.61,
+  'bbPct': 0.3,
+  'ofsPct': 0.1,
+  'firstPitch': 'FB (62%)',
+  'twoStrikes': 'FB (54%)',
+  'pitcherAhead': 'FB (47%)',
+  'hitterAhead': 'FB (86%)',
+  'risp': 'FB (60%)',
+  'pitchDetails': {'FB':{'strike':0.68, 'avg':0.362, 'ops':0.976, 'chase':0.24, 'whiff':0.24}, 'BB':{'strike':0.65, 'avg':0.25, 'ops':0.544, 'chase':0.34, 'whiff':0.33}, 'OFS':{'strike':0.51, 'avg':0.222, 'ops':0.778, 'chase':0.31, 'whiff':0.35}},
+  'rhhAvg': 0.205,
+  'rhhOps': 0.527,
+  'rhhChase': 0.28,
+  'rhhWhiff': 0.35,
+  'rhhStrike': 0.65,
   'rhhK': 16.0,
-  'rhhFp': 15.0,
-  'lhhAvg': 0.375,
-  'lhhOps': 1.49,
-  'lhhChase': 0.15,
-  'lhhWhiff': 0.29,
-  'lhhStrike': 0.44,
-  'lhhK': 3.0,
-  'lhhFp': 10.0
+  'rhhFp': 6.0,
+  'lhhAvg': 0.4,
+  'lhhOps': 1.06,
+  'lhhChase': 0.29,
+  'lhhWhiff': 0.23,
+  'lhhStrike': 0.66,
+  'lhhK': 9.0,
+  'lhhFp': 3.0
+},
+{
+  'name': 'Sam Michel',
+  'fbPct': 0.6,
+  'bbPct': 0.39,
+  'ofsPct': 0.01,
+  'firstPitch': 'FB (72%)',
+  'twoStrikes': 'SL (52%)',
+  'pitcherAhead': 'SL (64%)',
+  'hitterAhead': 'FB (75%)',
+  'risp': 'FB (60%)',
+  'pitchDetails': {'FB':{'strike':0.57, 'avg':0.429, 'ops':1.199, 'chase':0.13, 'whiff':0.26}, 'BB':{'strike':0.56, 'avg':0.111, 'ops':0.349, 'chase':0.22, 'whiff':0.34}},
+  'rhhAvg': 0.333,
+  'rhhOps': 0.962,
+  'rhhChase': 0.12,
+  'rhhWhiff': 0.28,
+  'rhhStrike': 0.57,
+  'rhhK': 9.0,
+  'rhhFp': 5.0,
+  'lhhAvg': 0.25,
+  'lhhOps': 0.705,
+  'lhhChase': 0.22,
+  'lhhWhiff': 0.31,
+  'lhhStrike': 0.57,
+  'lhhK': 6.0,
+  'lhhFp': 6.0
+},
+{
+  'name': 'Jesse Specter',
+  'fbPct': 0.65,
+  'bbPct': 0.29,
+  'ofsPct': 0.06,
+  'firstPitch': 'FB (60%)',
+  'twoStrikes': 'SL (55%)',
+  'pitcherAhead': 'SL (54%)',
+  'hitterAhead': 'FB (92%)',
+  'risp': 'FB (75%)',
+  'pitchDetails': {'FB':{'strike':0.48, 'avg':1.0, 'ops':1.8, 'chase':0.0, 'whiff':0.11}, 'BB':{'strike':0.87, 'avg':0.111, 'ops':0.333, 'chase':0.0, 'whiff':0.08}},
+  'rhhAvg': 0.222,
+  'rhhOps': 0.606,
+  'rhhChase': 0.0,
+  'rhhWhiff': 0.06,
+  'rhhStrike': 0.63,
+  'rhhK': 1.0,
+  'rhhFp': 1.0,
+  'lhhAvg': 0.333,
+  'lhhOps': 0.833,
+  'lhhChase': 0.0,
+  'lhhWhiff': 0.17,
+  'lhhStrike': 0.54,
+  'lhhK': 0.0,
+  'lhhFp': 1.0
 },
 {
   'name': 'Hudson Cavallo',
@@ -984,30 +1028,238 @@ const pitchers2026 = [
   'lhhFp': 15.0
 },
 {
-  'name': 'Jack Ruditzky',
-  'fbPct': 0.49,
-  'bbPct': 0.41,
-  'ofsPct': 0.09,
-  'firstPitch': 'FB (57%)',
-  'twoStrikes': 'SL (42%)',
-  'pitcherAhead': 'SL (40%)',
-  'hitterAhead': 'FB (59%)',
-  'risp': 'FB (54%)',
-  'pitchDetails': {'FB':{'strike':0.58, 'avg':0.167, 'ops':0.615, 'chase':0.15, 'whiff':0.28}, 'BB':{'strike':0.59, 'avg':0.143, 'ops':0.423, 'chase':0.13, 'whiff':0.31}, 'OFS':{'strike':0.38, 'avg':0.0, 'ops':0.167, 'chase':0.31, 'whiff':0.38}},
-  'rhhAvg': 0.176,
-  'rhhOps': 0.558,
-  'rhhChase': 0.2,
-  'rhhWhiff': 0.29,
-  'rhhStrike': 0.59,
-  'rhhK': 7.0,
+  'name': 'Justin Silverstein',
+  'fbPct': 0.78,
+  'bbPct': 0.19,
+  'ofsPct': 0.03,
+  'firstPitch': 'FB (84%)',
+  'twoStrikes': 'FB (77%)',
+  'pitcherAhead': 'FB (69%)',
+  'hitterAhead': 'FB (89%)',
+  'risp': 'FB (86%)',
+  'pitchDetails': {'FB':{'strike':0.57, 'avg':0.22, 'ops':0.717, 'chase':0.14, 'whiff':0.34}, 'BB':{'strike':0.5, 'avg':0.364, 'ops':1.053, 'chase':0.12, 'whiff':0.18}, 'OFS':{'strike':0.67, 'avg':0.0, 'ops':0.0, 'chase':0.0, 'whiff':0.33}},
+  'rhhAvg': 0.129,
+  'rhhOps': 0.393,
+  'rhhChase': 0.21,
+  'rhhWhiff': 0.4,
+  'rhhStrike': 0.58,
+  'rhhK': 17.0,
   'rhhFp': 6.0,
-  'lhhAvg': 0.062,
-  'lhhOps': 0.348,
-  'lhhChase': 0.14,
-  'lhhWhiff': 0.32,
+  'lhhAvg': 0.391,
+  'lhhOps': 1.244,
+  'lhhChase': 0.06,
+  'lhhWhiff': 0.19,
   'lhhStrike': 0.53,
+  'lhhK': 3.0,
+  'lhhFp': 8.0
+},
+{
+  'name': 'James Mulvaney',
+  'fbPct': 0.56,
+  'bbPct': 0.43,
+  'ofsPct': 0.01,
+  'firstPitch': 'FB (70%)',
+  'twoStrikes': 'SL (68%)',
+  'pitcherAhead': 'SL (64%)',
+  'hitterAhead': 'FB (83%)',
+  'risp': 'FB (57%)',
+  'pitchDetails': {'FB':{'strike':0.62, 'avg':0.316, 'ops':0.749, 'chase':0.2, 'whiff':0.22}, 'BB':{'strike':0.69, 'avg':0.238, 'ops':0.606, 'chase':0.38, 'whiff':0.34}},
+  'rhhAvg': 0.19,
+  'rhhOps': 0.513,
+  'rhhChase': 0.39,
+  'rhhWhiff': 0.41,
+  'rhhStrike': 0.75,
+  'rhhK': 9.0,
+  'rhhFp': 1.0,
+  'lhhAvg': 0.368,
+  'lhhOps': 0.85,
+  'lhhChase': 0.22,
+  'lhhWhiff': 0.16,
+  'lhhStrike': 0.58,
+  'lhhK': 3.0,
+  'lhhFp': 2.0
+},
+{
+  'name': 'Thomas Galusha',
+  'fbPct': 0.83,
+  'bbPct': 0.16,
+  'ofsPct': 0.01,
+  'firstPitch': 'FB (84%)',
+  'twoStrikes': 'FB (84%)',
+  'pitcherAhead': 'FB (77%)',
+  'hitterAhead': 'FB (81%)',
+  'risp': 'FB (89%)',
+  'pitchDetails': {'FB':{'strike':0.6, 'avg':0.034, 'ops':0.234, 'chase':0.23, 'whiff':0.42}, 'BB':{'strike':0.46, 'avg':1.0, 'ops':2.0, 'chase':0.07, 'whiff':0.0}},
+  'rhhAvg': 0.0,
+  'rhhOps': 0.2,
+  'rhhChase': 0.23,
+  'rhhWhiff': 0.32,
+  'rhhStrike': 0.54,
+  'rhhK': 6.0,
+  'rhhFp': 4.0,
+  'lhhAvg': 0.143,
+  'lhhOps': 0.393,
+  'lhhChase': 0.15,
+  'lhhWhiff': 0.5,
+  'lhhStrike': 0.61,
+  'lhhK': 7.0,
+  'lhhFp': 2.0
+},
+{
+  'name': 'Mason Glickman',
+  'fbPct': 0.43,
+  'bbPct': 0.27,
+  'ofsPct': 0.31,
+  'firstPitch': 'FB (41%)',
+  'twoStrikes': 'FB (44%)',
+  'pitcherAhead': 'CH (35%)',
+  'hitterAhead': 'FB (50%)',
+  'risp': 'FB (45%)',
+  'pitchDetails': {'FB':{'strike':0.63, 'avg':0.333, 'ops':0.924, 'chase':0.14, 'whiff':0.13}, 'BB':{'strike':0.58, 'avg':0.167, 'ops':0.442, 'chase':0.22, 'whiff':0.22}, 'OFS':{'strike':0.56, 'avg':0.083, 'ops':0.35, 'chase':0.23, 'whiff':0.52}},
+  'rhhAvg': 0.209,
+  'rhhOps': 0.62,
+  'rhhChase': 0.16,
+  'rhhWhiff': 0.18,
+  'rhhStrike': 0.58,
+  'rhhK': 9.0,
+  'rhhFp': 11.0,
+  'lhhAvg': 0.211,
+  'lhhOps': 0.622,
+  'lhhChase': 0.24,
+  'lhhWhiff': 0.38,
+  'lhhStrike': 0.61,
+  'lhhK': 12.0,
+  'lhhFp': 7.0
+},
+{
+  'name': 'Joe Dooley',
+  'fbPct': 0.27,
+  'bbPct': 0.34,
+  'ofsPct': 0.39,
+  'firstPitch': 'FB (38%)',
+  'twoStrikes': 'CH (51%)',
+  'pitcherAhead': 'CH (43%)',
+  'hitterAhead': 'CH (43%)',
+  'risp': 'CH (50%)',
+  'pitchDetails': {'FB':{'strike':0.53, 'avg':0.222, 'ops':1.2, 'chase':0.11, 'whiff':0.06}, 'BB':{'strike':0.5, 'avg':0.182, 'ops':0.432, 'chase':0.18, 'whiff':0.36}, 'OFS':{'strike':0.64, 'avg':0.158, 'ops':0.506, 'chase':0.39, 'whiff':0.32}},
+  'rhhAvg': 0.222,
+  'rhhOps': 0.74,
+  'rhhChase': 0.27,
+  'rhhWhiff': 0.31,
+  'rhhStrike': 0.59,
+  'rhhK': 9.0,
+  'rhhFp': 5.0,
+  'lhhAvg': 0.091,
+  'lhhOps': 0.559,
+  'lhhChase': 0.13,
+  'lhhWhiff': 0.23,
+  'lhhStrike': 0.48,
+  'lhhK': 1.0,
+  'lhhFp': 3.0
+},
+{
+  'name': 'Torin Kassebaum',
+  'fbPct': 0.32,
+  'bbPct': 0.64,
+  'ofsPct': 0.04,
+  'firstPitch': 'CB (63%)',
+  'twoStrikes': 'CB (75%)',
+  'pitcherAhead': 'CB (67%)',
+  'hitterAhead': 'SL (42%)',
+  'risp': 'CB (75%)',
+  'pitchDetails': {'FB':{'strike':0.58, 'avg':0.333, 'ops':0.762, 'chase':0.0, 'whiff':0.1}, 'BB':{'strike':0.56, 'avg':0.5, 'ops':1.571, 'chase':0.0, 'whiff':0.25}},
+  'rhhAvg': 0.284,
+  'rhhOps': 0.828,
+  'rhhChase': 0.25,
+  'rhhWhiff': 0.13,
+  'rhhStrike': 0.67,
+  'rhhK': 22.0,
+  'rhhFp': 24.0,
+  'lhhAvg': 0.22,
+  'lhhOps': 0.629,
+  'lhhChase': 0.25,
+  'lhhWhiff': 0.19,
+  'lhhStrike': 0.66,
+  'lhhK': 11.0,
+  'lhhFp': 10.0
+},
+{
+  'name': 'Jonas Aponick',
+  'fbPct': 0.51,
+  'bbPct': 0.2,
+  'ofsPct': 0.28,
+  'firstPitch': 'FB (59%)',
+  'twoStrikes': 'FB (46%)',
+  'pitcherAhead': 'CH (36%)',
+  'hitterAhead': 'FB (60%)',
+  'risp': 'FB (48%)',
+  'pitchDetails': {'FB':{'strike':0.59, 'avg':0.1, 'ops':0.282, 'chase':0.0, 'whiff':0.44}, 'BB':{'strike':0.5, 'avg':1.0, 'ops':2.0, 'chase':0.0, 'whiff':0.0}, 'OFS':{'strike':0.4, 'avg':0.0, 'ops':1.0, 'chase':0.0, 'whiff':0.33}},
+  'rhhAvg': 0.263,
+  'rhhOps': 0.823,
+  'rhhChase': 0.25,
+  'rhhWhiff': 0.25,
+  'rhhStrike': 0.57,
+  'rhhK': 16.0,
+  'rhhFp': 15.0,
+  'lhhAvg': 0.375,
+  'lhhOps': 1.49,
+  'lhhChase': 0.15,
+  'lhhWhiff': 0.29,
+  'lhhStrike': 0.44,
+  'lhhK': 3.0,
+  'lhhFp': 10.0
+},
+{
+  'name': 'Noah Terzo',
+  'fbPct': 0.6,
+  'bbPct': 0.34,
+  'ofsPct': 0.06,
+  'firstPitch': 'FB (80%)',
+  'twoStrikes': 'SL (45%)',
+  'pitcherAhead': 'SL (63%)',
+  'hitterAhead': 'FB (69%)',
+  'risp': 'FB (61%)',
+  'pitchDetails': {'FB':{'strike':0.63, 'avg':0.667, 'ops':1.658, 'chase':0.5, 'whiff':0.13}, 'BB':{'strike':0.5, 'avg':0.5, 'ops':1.0, 'chase':0.0, 'whiff':0.22}, 'OFS':{'strike':0.4, 'avg':0.0, 'ops':0.0, 'chase':0.0, 'whiff':0.5}},
+  'rhhAvg': 0.455,
+  'rhhOps': 1.083,
+  'rhhChase': 0.38,
+  'rhhWhiff': 0.17,
+  'rhhStrike': 0.61,
+  'rhhK': 1.0,
+  'rhhFp': 2.0,
+  'lhhAvg': 0.429,
+  'lhhOps': 1.127,
+  'lhhChase': 0.0,
+  'lhhWhiff': 0.14,
+  'lhhStrike': 0.56,
+  'lhhK': 1.0,
+  'lhhFp': 2.0
+},
+{
+  'name': 'Scout Updike',
+  'fbPct': 0.42,
+  'bbPct': 0.57,
+  'ofsPct': 0.01,
+  'firstPitch': 'FB (52%)',
+  'twoStrikes': 'SL (70%)',
+  'pitcherAhead': 'SL (70%)',
+  'hitterAhead': 'SL (49%)',
+  'risp': 'SL (47%)',
+  'pitchDetails': {'FB':{'strike':0.61, 'avg':0.312, 'ops':0.728, 'chase':0.27, 'whiff':0.29}, 'BB':{'strike':0.73, 'avg':0.167, 'ops':0.523, 'chase':0.57, 'whiff':0.46}},
+  'rhhAvg': 0.25,
+  'rhhOps': 0.697,
+  'rhhChase': 0.48,
+  'rhhWhiff': 0.43,
+  'rhhStrike': 0.71,
+  'rhhK': 10.0,
+  'rhhFp': 1.0,
+  'lhhAvg': 0.188,
+  'lhhOps': 0.466,
+  'lhhChase': 0.3,
+  'lhhWhiff': 0.32,
+  'lhhStrike': 0.6,
   'lhhK': 4.0,
-  'lhhFp': 5.0
+  'lhhFp': 2.0
 },
 {
   'name': 'Ethan Marzo',
@@ -1062,212 +1314,56 @@ const pitchers2026 = [
   'lhhFp': 3.0
 },
 {
-  'name': 'Joe Dooley',
-  'fbPct': 0.27,
-  'bbPct': 0.34,
-  'ofsPct': 0.39,
-  'firstPitch': 'FB (38%)',
-  'twoStrikes': 'CH (51%)',
-  'pitcherAhead': 'CH (43%)',
-  'hitterAhead': 'CH (43%)',
-  'risp': 'CH (50%)',
-  'pitchDetails': {'FB':{'strike':0.53, 'avg':0.222, 'ops':1.2, 'chase':0.11, 'whiff':0.06}, 'BB':{'strike':0.5, 'avg':0.182, 'ops':0.432, 'chase':0.18, 'whiff':0.36}, 'OFS':{'strike':0.64, 'avg':0.158, 'ops':0.506, 'chase':0.39, 'whiff':0.32}},
-  'rhhAvg': 0.222,
-  'rhhOps': 0.74,
-  'rhhChase': 0.27,
-  'rhhWhiff': 0.31,
-  'rhhStrike': 0.59,
-  'rhhK': 9.0,
-  'rhhFp': 5.0,
-  'lhhAvg': 0.091,
-  'lhhOps': 0.559,
-  'lhhChase': 0.13,
-  'lhhWhiff': 0.23,
-  'lhhStrike': 0.48,
-  'lhhK': 1.0,
-  'lhhFp': 3.0
-},
-{
-  'name': 'Frank Spirito',
-  'fbPct': 0.61,
-  'bbPct': 0.3,
-  'ofsPct': 0.1,
-  'firstPitch': 'FB (62%)',
-  'twoStrikes': 'FB (54%)',
-  'pitcherAhead': 'FB (47%)',
-  'hitterAhead': 'FB (86%)',
-  'risp': 'FB (60%)',
-  'pitchDetails': {'FB':{'strike':0.68, 'avg':0.362, 'ops':0.976, 'chase':0.24, 'whiff':0.24}, 'BB':{'strike':0.65, 'avg':0.25, 'ops':0.544, 'chase':0.34, 'whiff':0.33}, 'OFS':{'strike':0.51, 'avg':0.222, 'ops':0.778, 'chase':0.31, 'whiff':0.35}},
-  'rhhAvg': 0.205,
-  'rhhOps': 0.527,
-  'rhhChase': 0.28,
-  'rhhWhiff': 0.35,
-  'rhhStrike': 0.65,
-  'rhhK': 16.0,
-  'rhhFp': 6.0,
-  'lhhAvg': 0.4,
-  'lhhOps': 1.06,
-  'lhhChase': 0.29,
-  'lhhWhiff': 0.23,
-  'lhhStrike': 0.66,
-  'lhhK': 9.0,
-  'lhhFp': 3.0
-},
-{
-  'name': 'Scout Updike',
-  'fbPct': 0.42,
-  'bbPct': 0.57,
-  'ofsPct': 0.01,
-  'firstPitch': 'FB (52%)',
-  'twoStrikes': 'SL (70%)',
-  'pitcherAhead': 'SL (70%)',
-  'hitterAhead': 'SL (49%)',
-  'risp': 'SL (47%)',
-  'pitchDetails': {'FB':{'strike':0.61, 'avg':0.312, 'ops':0.728, 'chase':0.27, 'whiff':0.29}, 'BB':{'strike':0.73, 'avg':0.167, 'ops':0.523, 'chase':0.57, 'whiff':0.46}},
-  'rhhAvg': 0.25,
-  'rhhOps': 0.697,
-  'rhhChase': 0.48,
-  'rhhWhiff': 0.43,
-  'rhhStrike': 0.71,
-  'rhhK': 10.0,
-  'rhhFp': 1.0,
-  'lhhAvg': 0.188,
-  'lhhOps': 0.466,
-  'lhhChase': 0.3,
-  'lhhWhiff': 0.32,
-  'lhhStrike': 0.6,
-  'lhhK': 4.0,
-  'lhhFp': 2.0
-},
-{
-  'name': 'Jesse Specter',
-  'fbPct': 0.65,
-  'bbPct': 0.29,
+  'name': 'Ryan Sheehy',
+  'fbPct': 0.45,
+  'bbPct': 0.49,
   'ofsPct': 0.06,
-  'firstPitch': 'FB (60%)',
-  'twoStrikes': 'SL (55%)',
-  'pitcherAhead': 'SL (54%)',
-  'hitterAhead': 'FB (92%)',
-  'risp': 'FB (75%)',
-  'pitchDetails': {'FB':{'strike':0.48, 'avg':1.0, 'ops':1.8, 'chase':0.0, 'whiff':0.11}, 'BB':{'strike':0.87, 'avg':0.111, 'ops':0.333, 'chase':0.0, 'whiff':0.08}},
-  'rhhAvg': 0.222,
-  'rhhOps': 0.606,
-  'rhhChase': 0.0,
-  'rhhWhiff': 0.06,
-  'rhhStrike': 0.63,
-  'rhhK': 1.0,
-  'rhhFp': 1.0,
-  'lhhAvg': 0.333,
-  'lhhOps': 0.833,
-  'lhhChase': 0.0,
-  'lhhWhiff': 0.17,
-  'lhhStrike': 0.54,
-  'lhhK': 0.0,
-  'lhhFp': 1.0
-},
-{
-  'name': 'Sam Michel',
-  'fbPct': 0.6,
-  'bbPct': 0.39,
-  'ofsPct': 0.01,
-  'firstPitch': 'FB (72%)',
-  'twoStrikes': 'SL (52%)',
-  'pitcherAhead': 'SL (64%)',
-  'hitterAhead': 'FB (75%)',
-  'risp': 'FB (60%)',
-  'pitchDetails': {'FB':{'strike':0.57, 'avg':0.429, 'ops':1.199, 'chase':0.13, 'whiff':0.26}, 'BB':{'strike':0.56, 'avg':0.111, 'ops':0.349, 'chase':0.22, 'whiff':0.34}},
-  'rhhAvg': 0.333,
-  'rhhOps': 0.962,
-  'rhhChase': 0.12,
-  'rhhWhiff': 0.28,
-  'rhhStrike': 0.57,
-  'rhhK': 9.0,
-  'rhhFp': 5.0,
-  'lhhAvg': 0.25,
-  'lhhOps': 0.705,
-  'lhhChase': 0.22,
-  'lhhWhiff': 0.31,
-  'lhhStrike': 0.57,
-  'lhhK': 6.0,
-  'lhhFp': 6.0
-},
-{
-  'name': 'Mason Glickman',
-  'fbPct': 0.43,
-  'bbPct': 0.27,
-  'ofsPct': 0.31,
-  'firstPitch': 'FB (41%)',
+  'firstPitch': 'FB (43%)',
   'twoStrikes': 'FB (44%)',
-  'pitcherAhead': 'CH (35%)',
-  'hitterAhead': 'FB (50%)',
-  'risp': 'FB (45%)',
-  'pitchDetails': {'FB':{'strike':0.63, 'avg':0.333, 'ops':0.924, 'chase':0.14, 'whiff':0.13}, 'BB':{'strike':0.58, 'avg':0.167, 'ops':0.442, 'chase':0.22, 'whiff':0.22}, 'OFS':{'strike':0.56, 'avg':0.083, 'ops':0.35, 'chase':0.23, 'whiff':0.52}},
-  'rhhAvg': 0.209,
-  'rhhOps': 0.62,
-  'rhhChase': 0.16,
-  'rhhWhiff': 0.18,
-  'rhhStrike': 0.58,
-  'rhhK': 9.0,
-  'rhhFp': 11.0,
-  'lhhAvg': 0.211,
-  'lhhOps': 0.622,
-  'lhhChase': 0.24,
-  'lhhWhiff': 0.38,
-  'lhhStrike': 0.61,
-  'lhhK': 12.0,
-  'lhhFp': 7.0
-},
-{
-  'name': 'Liam Diehl',
-  'fbPct': 0.6,
-  'bbPct': 0.32,
-  'ofsPct': 0.08,
-  'firstPitch': 'FB (47%)',
-  'twoStrikes': 'FB (50%)',
-  'pitcherAhead': 'FB (35%)',
-  'hitterAhead': 'FB (67%)',
-  'risp': 'FB (51%)',
-  'pitchDetails': {'FB':{'strike':0.66, 'avg':0.273, 'ops':0.655, 'chase':0.27, 'whiff':0.26}, 'BB':{'strike':0.55, 'avg':0.25, 'ops':0.742, 'chase':0.28, 'whiff':0.41}, 'OFS':{'strike':0.38, 'avg':0.333, 'ops':0.666, 'chase':0.15, 'whiff':0.13}},
-  'rhhAvg': 0.182,
-  'rhhOps': 0.589,
-  'rhhChase': 0.27,
-  'rhhWhiff': 0.37,
+  'pitcherAhead': 'FB (50%)',
+  'hitterAhead': 'SL (50%)',
+  'risp': 'FB (43%)',
+  'pitchDetails': {'FB':{'strike':0.61, 'avg':0.429, 'ops':1.171, 'chase':0.2, 'whiff':0.36}, 'BB':{'strike':0.64, 'avg':0.2, 'ops':0.733, 'chase':0.5, 'whiff':0.5}},
+  'rhhAvg': 0.414,
+  'rhhOps': 1.431,
+  'rhhChase': 0.2,
+  'rhhWhiff': 0.35,
   'rhhStrike': 0.6,
-  'rhhK': 14.0,
+  'rhhK': 11.0,
   'rhhFp': 5.0,
-  'lhhAvg': 0.353,
-  'lhhOps': 0.774,
-  'lhhChase': 0.24,
-  'lhhWhiff': 0.21,
-  'lhhStrike': 0.61,
-  'lhhK': 6.0,
+  'lhhAvg': 0.5,
+  'lhhOps': 1.111,
+  'lhhChase': 0.2,
+  'lhhWhiff': 0.19,
+  'lhhStrike': 0.57,
+  'lhhK': 5.0,
   'lhhFp': 4.0
 },
 {
-  'name': 'Justin Silverstein',
-  'fbPct': 0.78,
-  'bbPct': 0.19,
-  'ofsPct': 0.03,
-  'firstPitch': 'FB (84%)',
-  'twoStrikes': 'FB (77%)',
-  'pitcherAhead': 'FB (69%)',
-  'hitterAhead': 'FB (89%)',
-  'risp': 'FB (86%)',
-  'pitchDetails': {'FB':{'strike':0.57, 'avg':0.22, 'ops':0.717, 'chase':0.14, 'whiff':0.34}, 'BB':{'strike':0.5, 'avg':0.364, 'ops':1.053, 'chase':0.12, 'whiff':0.18}, 'OFS':{'strike':0.67, 'avg':0.0, 'ops':0.0, 'chase':0.0, 'whiff':0.33}},
-  'rhhAvg': 0.129,
-  'rhhOps': 0.393,
-  'rhhChase': 0.21,
-  'rhhWhiff': 0.4,
-  'rhhStrike': 0.58,
-  'rhhK': 17.0,
+  'name': 'Jack Ruditzky',
+  'fbPct': 0.49,
+  'bbPct': 0.41,
+  'ofsPct': 0.09,
+  'firstPitch': 'FB (57%)',
+  'twoStrikes': 'SL (42%)',
+  'pitcherAhead': 'SL (40%)',
+  'hitterAhead': 'FB (59%)',
+  'risp': 'FB (54%)',
+  'pitchDetails': {'FB':{'strike':0.58, 'avg':0.167, 'ops':0.615, 'chase':0.15, 'whiff':0.28}, 'BB':{'strike':0.59, 'avg':0.143, 'ops':0.423, 'chase':0.13, 'whiff':0.31}, 'OFS':{'strike':0.38, 'avg':0.0, 'ops':0.167, 'chase':0.31, 'whiff':0.38}},
+  'rhhAvg': 0.176,
+  'rhhOps': 0.558,
+  'rhhChase': 0.2,
+  'rhhWhiff': 0.29,
+  'rhhStrike': 0.59,
+  'rhhK': 7.0,
   'rhhFp': 6.0,
-  'lhhAvg': 0.391,
-  'lhhOps': 1.244,
-  'lhhChase': 0.06,
-  'lhhWhiff': 0.19,
+  'lhhAvg': 0.062,
+  'lhhOps': 0.348,
+  'lhhChase': 0.14,
+  'lhhWhiff': 0.32,
   'lhhStrike': 0.53,
-  'lhhK': 3.0,
-  'lhhFp': 8.0
+  'lhhK': 4.0,
+  'lhhFp': 5.0
 }
 ];
 const leverage2026 = [
@@ -1352,6 +1448,84 @@ const leverage2026 = [
   'score': 80.0
 }
 ];
+const hhi2026 = [
+{
+  'name': 'Mason Glickman',
+  'hhi': 0.25
+},
+{
+  'name': 'Hudson Cavallo',
+  'hhi': 0.264
+},
+{
+  'name': 'Jack Ruditzky',
+  'hhi': 0.274
+},
+{
+  'name': 'JD Costanzo',
+  'hhi': 0.313
+},
+{
+  'name': 'Dooley, Joe',
+  'hhi': 0.335
+},
+{
+  'name': 'Torin Kassebaum',
+  'hhi': 0.336
+},
+{
+  'name': 'Sam Michel',
+  'hhi': 0.339
+},
+{
+  'name': 'Socut Updike',
+  'hhi': 0.367
+},
+{
+  'name': 'Liam Diehl',
+  'hhi': 0.37
+},
+{
+  'name': 'Jimmy Mulvaney',
+  'hhi': 0.445
+},
+{
+  'name': 'Frank Spirito',
+  'hhi': 0.479
+},
+{
+  'name': 'Ryan Sheehy',
+  'hhi': 0.561
+},
+{
+  'name': 'Justin Silverstein',
+  'hhi': 0.59
+},
+{
+  'name': 'Thomas Galusha',
+  'hhi': 0.654
+},
+{
+  'name': 'Brycen Diaz',
+  'hhi': 0.665
+},
+{
+  'name': 'Jesse Specter',
+  'hhi': 0.668
+},
+{
+  'name': 'Ethan Marzo',
+  'hhi': 0.901
+},
+{
+  'name': 'Jesse Specter',
+  'hhi': 1.0
+},
+{
+  'name': 'Jonas Aponick',
+  'hhi': 1.0
+}
+];
 const backstop2026 = [
 {
   'name': 'Justin Ruiz',
@@ -1422,6 +1596,390 @@ const parkFactor2026 = [
 {
   'park': 'Shark Tank',
   'rankings': ['Thomas Galusha', 'Liam Diehl', 'Frank Spirito', 'Jack Ruditzky', 'Mason Glickman', 'Justin Silverstein', 'Jesse Specter', 'Hudson Cavallo', 'Ethan Marzo', 'Joe Dooley']
+}
+];
+const oppHitters2026 = [
+{
+  'number': 1,
+  'name': 'Caiden Cloud',
+  'bats': 'R',
+  'speed': 'Yellow',
+  'attack': 'BB away; FB up/in',
+  'avoid': 'FB away; Low'
+},
+{
+  'number': 2,
+  'name': 'Adam Broski',
+  'bats': 'R',
+  'speed': 'Green',
+  'attack': 'FB up/away; CH low/in',
+  'avoid': 'FB in; FB up/in'
+},
+{
+  'number': 3,
+  'name': 'Colby Wallace',
+  'bats': 'R',
+  'speed': 'Red',
+  'attack': 'FB elevated; SL away; AP away',
+  'avoid': 'FB middle/in; FB overall'
+},
+{
+  'number': 5,
+  'name': 'Gus Gandy',
+  'bats': 'R',
+  'speed': 'Green',
+  'attack': 'SL away; BB; FB up',
+  'avoid': 'FB middle/in; FB away'
+},
+{
+  'number': 7,
+  'name': 'Ernie Echevarria',
+  'bats': 'R',
+  'speed': 'Red',
+  'attack': 'FB up/in; BB away',
+  'avoid': 'FB middle/away'
+},
+{
+  'number': 9,
+  'name': 'Mason Ligenza',
+  'bats': 'L',
+  'speed': 'Red',
+  'attack': 'CH low/away; FB in/up',
+  'avoid': 'FB up/away; AP away'
+},
+{
+  'number': 10,
+  'name': 'Peter Mershon',
+  'bats': 'R',
+  'speed': 'Red',
+  'attack': 'FB in; BB down',
+  'avoid': 'FB away'
+},
+{
+  'number': 13,
+  'name': 'Maddox Haley',
+  'bats': 'R',
+  'speed': 'Yellow',
+  'attack': 'FB up/away; SL low/away',
+  'avoid': 'AP middle/in; FB low/away'
+},
+{
+  'number': 15,
+  'name': 'Tristan Salinas',
+  'bats': 'L',
+  'speed': 'Yellow',
+  'attack': 'FB elevated; CH away',
+  'avoid': 'FB away'
+},
+{
+  'number': 16,
+  'name': 'Devan Zirwas',
+  'bats': 'L',
+  'speed': 'Yellow',
+  'attack': 'FB up/away; BB down',
+  'avoid': 'FB up/in; FB middle/in'
+},
+{
+  'number': 23,
+  'name': 'Ryan Jaros',
+  'bats': 'R',
+  'speed': 'Yellow',
+  'attack': 'SL away; FB elevated',
+  'avoid': 'FB middle/low; BB in'
+},
+{
+  'number': 24,
+  'name': 'Brandon Larson',
+  'bats': 'L',
+  'speed': 'Red',
+  'attack': 'CH away; FB up/away',
+  'avoid': 'FB in; AP in'
+},
+{
+  'number': 25,
+  'name': 'Braxton Tramel',
+  'bats': 'S',
+  'speed': 'Red',
+  'attack': 'FB up/away',
+  'avoid': 'AP low/in'
+},
+{
+  'number': 30,
+  'name': 'Cade Brown',
+  'bats': 'R',
+  'speed': 'Red',
+  'attack': 'FB up; SL low/away',
+  'avoid': 'AP in'
+},
+{
+  'number': 31,
+  'name': 'Ryan Novak',
+  'bats': 'L',
+  'speed': 'Yellow',
+  'attack': 'CH low/away; FB up/in',
+  'avoid': 'AP middle/in; Middle low'
+},
+{
+  'number': 32,
+  'name': 'Richard Tejeda',
+  'bats': 'R',
+  'speed': 'Red',
+  'attack': 'BB away; FB up',
+  'avoid': 'BB middle/low; FB middle/in'
+},
+{
+  'number': 42,
+  'name': 'Chris Klug',
+  'bats': 'R',
+  'speed': 'Green',
+  'attack': 'FB elevated; FB in',
+  'avoid': 'FB middle'
+},
+{
+  'number': 43,
+  'name': 'Cole Johnson',
+  'bats': 'R',
+  'speed': 'Red',
+  'attack': 'SL low/away; CH low',
+  'avoid': 'FB middle/low'
+},
+{
+  'number': 22,
+  'name': 'Nick Spaner',
+  'bats': 'R',
+  'speed': 'Red',
+  'attack': 'FB up/in; AP down/away',
+  'avoid': 'AP middle/away'
+}
+];
+
+// oppPitchers2026 comes from "[Opponent] Opposing Pitchers":
+// {number, throws, name, topNote, numPitches, pitchMix, velo, firstPitch, twoStrikes, hitterAhead, pitcherAhead, lhhNotes:[], rhhNotes:[]}
+const oppPitchers2026 = [
+{
+  'number': 4,
+  'throws': 'RHP',
+  'name': 'John Mass',
+  'topNote': 'FB primary pitcher who leads with it in every situation.',
+  'numPitches': 529.0,
+  'pitchMix': 'FB (68%), CB (23%), CH (6%), SL (2%), FS (1%), FC (1%)',
+  'velo': '87.5/91.5',
+  'firstPitch': 'FB (77%)',
+  'twoStrikes': 'FB (64%)',
+  'hitterAhead': 'FB (76%)',
+  'pitcherAhead': 'FB (50%)',
+  'lhhNotes': ['Throws his FB all over the zone. Most of his misses are above the zone'],
+  'rhhNotes': ['Likes to throw his FB away']
+},
+{
+  'number': 6,
+  'throws': 'LHP',
+  'name': 'Will Coleman',
+  'topNote': 'FB primary pitcher who likes to throw his CH when ahead.',
+  'numPitches': 399.0,
+  'pitchMix': 'FB (54%), CH (18%), CB (14%), SL (13%), SI (1%)',
+  'velo': '87.2/89.2',
+  'firstPitch': 'FB (46%)',
+  'twoStrikes': 'FB (41%)',
+  'hitterAhead': 'FB (75%)',
+  'pitcherAhead': 'FB (32%)',
+  'lhhNotes': ['Likes to throw his CB down and away', 'FB tends to be thrown in the upper portions of the zone'],
+  'rhhNotes': ['Throws his FB and CH in the lower and outer portions of the zone']
+},
+{
+  'number': 8,
+  'throws': 'RHP',
+  'name': 'Parker Jennings',
+  'topNote': 'FB primary pitcher who leads with it in every situation.',
+  'numPitches': 229.0,
+  'pitchMix': 'FB (69%), CB (28%), SL (3%)',
+  'velo': '92.8/94.4',
+  'firstPitch': 'FB (74%)',
+  'twoStrikes': 'FB (53%)',
+  'hitterAhead': 'FB (88%)',
+  'pitcherAhead': 'FB (59%)',
+  'lhhNotes': ['Throws his FB in the upper parts of the zone or down and away'],
+  'rhhNotes': ['Likes to throw his FB in the middle and upper portions of the zone']
+},
+{
+  'number': 12,
+  'throws': 'RHP',
+  'name': 'Mickey McClaskey',
+  'topNote': 'FB primary pitcher who leads with it in every situation.',
+  'numPitches': 477.0,
+  'pitchMix': 'FB (57%), SL (33%), CH (10%)',
+  'velo': '91.6/94.4',
+  'firstPitch': 'FB (62%)',
+  'twoStrikes': 'FB (50%)',
+  'hitterAhead': 'FB (71%)',
+  'pitcherAhead': 'FB (47%)',
+  'lhhNotes': ['Likes to throw his CH down and away'],
+  'rhhNotes': ['Most of his FBs are in the middle and upper portions of the plate', 'Most of his misses with his SL are down and away']
+},
+{
+  'number': 20,
+  'throws': 'RHP',
+  'name': 'Braden Booth',
+  'topNote': 'FB primary pitcher that leads with it in every situation.',
+  'numPitches': 388.0,
+  'pitchMix': 'FB (60%), SL (15%), CB (12%), FS (6%), CH (3%), FC (2%), SI (2%)',
+  'velo': '90.0/92.4',
+  'firstPitch': 'FB (62%)',
+  'twoStrikes': 'FB (60%)',
+  'hitterAhead': 'FB (76%)',
+  'pitcherAhead': 'FB (45%)',
+  'lhhNotes': ['Pounds the zone with his FB'],
+  'rhhNotes': ['Often misses down and away with his SL', 'FB tends to be thrown on the outer portion of the zone but has thrown his FB all over the zone']
+},
+{
+  'number': 22,
+  'throws': 'LHP',
+  'name': 'Maddox Miller',
+  'topNote': 'FB primary pitcher that likes to throw his FB when behind and his CH when ahead.',
+  'numPitches': 99.0,
+  'pitchMix': 'FB (55%), CH (38%), SL (7%)',
+  'velo': '92.8/94.9',
+  'firstPitch': 'CH (47%)',
+  'twoStrikes': 'FB (63%)',
+  'hitterAhead': 'FB (69%)',
+  'pitcherAhead': 'CH (55%)',
+  'lhhNotes': ['Only 14 pitch locations on record to lefties'],
+  'rhhNotes': ['Likes to throw his FB in the upper portions of the zone', 'Likes to throw his CH away']
+},
+{
+  'number': 26,
+  'throws': 'LHP',
+  'name': 'Kyler Zagar',
+  'topNote': 'FB primary pitcher who leads with it in every situation.',
+  'numPitches': 358.0,
+  'pitchMix': 'FB (44%), CH (19%), CB (18%), SI (13%), SL (6%)',
+  'velo': '88.2/91.2',
+  'firstPitch': 'FB (55%)',
+  'twoStrikes': 'CH (30%)',
+  'hitterAhead': 'FB (59%)',
+  'pitcherAhead': 'FB (32%)',
+  'lhhNotes': ['Likes to throw his FB away, particularly down and away'],
+  'rhhNotes': ['Likes to throw his CH down and away']
+},
+{
+  'number': 27,
+  'throws': 'LHP',
+  'name': 'David McSweeney',
+  'topNote': 'FB primary pitcher that leads with it in every situation.',
+  'numPitches': 383.0,
+  'pitchMix': 'SI (54%), SL (15%), CH (14%), CB (7%), FB (7%), FC (2%)',
+  'velo': '87.5/89.6',
+  'firstPitch': 'SI (47%)',
+  'twoStrikes': 'SI (55%)',
+  'hitterAhead': 'SI (65%)',
+  'pitcherAhead': 'SI (45%)',
+  'lhhNotes': ['Likes to throw his SL down and away', 'Likes to throw his FB in the lower portion of the zone'],
+  'rhhNotes': ['Throws his FB all over the zone', 'Likes to throw his CH away']
+},
+{
+  'number': 28,
+  'throws': 'RHP',
+  'name': 'Victor Frederick',
+  'topNote': 'FB primary pitcher that leads with it in every situation.',
+  'numPitches': 281.0,
+  'pitchMix': 'FB (57%), SI (17%), ST (11%), CH (10%), SL (4%), FC (1%), CB (1%)',
+  'velo': '91.1/93.3',
+  'firstPitch': 'FB (51%)',
+  'twoStrikes': 'FB (70%)',
+  'hitterAhead': 'FB (67%)',
+  'pitcherAhead': 'FB (59%)',
+  'lhhNotes': ['Tends to throw his FB on the lower and outer portions of the plate'],
+  'rhhNotes': ['Limited number of pitch locations. The few FBs he has thrown tend to be in the middle and upper portions of the zone']
+},
+{
+  'number': 29,
+  'throws': 'RHP',
+  'name': 'Jake Kennedy',
+  'topNote': 'FB primary pitcher who likes to lead with it in every situation.',
+  'numPitches': 247.0,
+  'pitchMix': 'FB (53%), CH (16%), SL (11%), SI (10%), CB (10%), FS (0%)',
+  'velo': '93.7/95.4',
+  'firstPitch': 'FB (47%)',
+  'twoStrikes': 'FB (44%)',
+  'hitterAhead': 'FB (80%)',
+  'pitcherAhead': 'FB (39%)',
+  'lhhNotes': ['Tends to throw his FB in the upper portions of the zone', 'Likes to throw his CH in the lower portions of the zone'],
+  'rhhNotes': ['Likes to throw his SL down and away', 'A lot of FBs thrown on the outer portions of the plate, but has thrown it everywhere']
+},
+{
+  'number': 33,
+  'throws': 'LHP',
+  'name': 'Mason Christopher',
+  'topNote': 'FB primary pitcher that likes to throw his CB on 2-strikes.',
+  'numPitches': 320.0,
+  'pitchMix': 'SL (32%), CB (24%), FC (18%), SI (11%), CH (10%), FB (5%)',
+  'velo': '86.8/89.4',
+  'firstPitch': 'FC (27%)',
+  'twoStrikes': 'SL (37%)',
+  'hitterAhead': 'SL (34%)',
+  'pitcherAhead': 'SL (38%)',
+  'lhhNotes': ['Has thrown his FB all over the zone', 'A good number of FBs thrown low and away'],
+  'rhhNotes': ['Likes to throw his FB down and away']
+},
+{
+  'number': 35,
+  'throws': 'LHP',
+  'name': 'Will Taylor',
+  'topNote': 'FB primary pitcher that leads with it in every situation.',
+  'numPitches': 511.0,
+  'pitchMix': 'FB (60%), CH (15%), SL (14%), CB (7%), FS (2%), SI (2%)',
+  'velo': '87.9/91.1',
+  'firstPitch': 'FB (59%)',
+  'twoStrikes': 'FB (57%)',
+  'hitterAhead': 'FB (83%)',
+  'pitcherAhead': 'FB (47%)',
+  'lhhNotes': ['Most of his misses with his SL are down and away', 'Most of his SLs that go for strikes tend to be in the heart of the zone'],
+  'rhhNotes': ['Likes to throw his CH low and away']
+},
+{
+  'number': 42,
+  'throws': 'RHP',
+  'name': 'Joe Barbarino',
+  'topNote': 'FB primary pitcher who leads with it in every situation.',
+  'numPitches': 123.0,
+  'pitchMix': 'FB (67%), SL (11%), CB (10%), SI (10%), FC (2%)',
+  'velo': '89.8/92.3',
+  'firstPitch': 'FB (68%)',
+  'twoStrikes': 'FB (50%)',
+  'hitterAhead': 'FB (90%)',
+  'pitcherAhead': 'FB (44%)',
+  'lhhNotes': ['Most of his misses with his FB are below the strike zone'],
+  'rhhNotes': ['Likes to throw his FB in the middle and outer portions of the zone', 'Likes to throw his SL away']
+},
+{
+  'number': 45,
+  'throws': 'RHP',
+  'name': 'Bryce Koch',
+  'topNote': 'FB primary pitcher who leads with it in every situation.',
+  'numPitches': 445.0,
+  'pitchMix': 'FB (69%), SL (22%), CB (4%), CH (4%), FS (1%), FC (0%)',
+  'velo': '92.9/96.4',
+  'firstPitch': 'FB (80%)',
+  'twoStrikes': 'FB (57%)',
+  'hitterAhead': 'FB (78%)',
+  'pitcherAhead': 'FB (50%)',
+  'lhhNotes': ['Likes to throw his FB in the upper and lower portions of the zone', 'Most of his misses with his FB are outside the zone'],
+  'rhhNotes': ['Likes to throw his FB in the middle and upper portions of the zone', 'Likes to throw his SL down and away']
+},
+{
+  'number': 46,
+  'throws': 'RHP',
+  'name': 'Parker Rhodes',
+  'topNote': 'FB primary pitcher that likes to throw his SL on 2-strikes and when ahead.',
+  'numPitches': 418.0,
+  'pitchMix': 'SL (44%), FB (36%), FS (6%), CH (4%), SI (4%), CB (3%), FC (2%)',
+  'velo': '93.8/95.6',
+  'firstPitch': 'SL (42%)',
+  'twoStrikes': 'SL (50%)',
+  'hitterAhead': 'FB (55%)',
+  'pitcherAhead': 'SL (55%)',
+  'lhhNotes': ['Likes to throw his CH in the bottom portions of the zone', 'Most of his misses with his FB are up or away'],
+  'rhhNotes': ['Likes to throw his SL down and away', 'Likes to throw his FB in the middle and upper portions of the zone']
 }
 ];
 
@@ -1889,7 +2447,33 @@ function renderLeverage() {
   listEl.innerHTML = `<div class="lev-table">${head}${body}</div>`;
 }
 
-// ═══════════════════════ BACKSTOP+ ═══════════════════════════════════════
+// ═══════════════════════ HHI ═══════════════════════════════════════════
+function hhiColor(val) {
+  const v = Math.max(0, Math.min(1, val || 0));
+  const g = [22, 163, 74], b = [46, 134, 214]; // var(--green) -> var(--blue)
+  const r = Math.round(g[0] + (b[0] - g[0]) * v);
+  const gr = Math.round(g[1] + (b[1] - g[1]) * v);
+  const bl = Math.round(g[2] + (b[2] - g[2]) * v);
+  return `rgb(${r},${gr},${bl})`;
+}
+
+function renderHHI() {
+  const listEl = document.getElementById('hhi-list');
+  if (!hhi2026 || hhi2026.length === 0) {
+    listEl.innerHTML = emptyState('🎯', 'No HHI data loaded yet',
+      'Fill in the "HHI" sheet and regenerate.');
+    return;
+  }
+  const rows = hhi2026.slice().sort((a, b) => (a.hhi ?? 0) - (b.hhi ?? 0));
+  const head = `<div class="lev-thead" style="grid-template-columns: 32px 1fr 90px;"><div></div><div>Pitcher</div><div style="text-align:center;">HHI</div></div>`;
+  const body = rows.map((p, i) => `
+    <div class="lev-row" style="grid-template-columns: 32px 1fr 90px;">
+      <div class="lev-rank">${i + 1}</div>
+      <div class="lev-name">${p.name}</div>
+      <div class="lev-score-cell" style="background:${hhiColor(p.hhi)}; color:white; border-radius:6px; padding:4px 0; font-family:'DM Mono',monospace; font-size:14px;">${fmt(p.hhi, 3)}</div>
+    </div>`).join('');
+  listEl.innerHTML = `<div class="lev-table">${head}${body}</div>`;
+}
 function backstopTier(score) {
   if (score >= 95) return 'var(--green)';
   if (score >= 85) return 'var(--yellow)';
@@ -1978,6 +2562,189 @@ function renderParkSearch() {
       <span class="pname">${h.name} <span style="color:var(--muted); font-family:'DM Mono',monospace; font-size:11px;">— ${h.park}</span></span>
       <span class="prank">#${h.rank}</span>
     </div>`).join('');
+}
+
+// ═══════════════════════ OPPOSING HITTERS ═══════════════════════════════
+const SPEED_COLORS = {
+  green: '#16A34A', yellow: '#B45309', red: '#DC2626',
+};
+
+function speedTextStyle(speed) {
+  if (!speed) return '';
+  const parts = speed.toLowerCase().split('/').map(s => s.trim()).filter(s => SPEED_COLORS[s]);
+  if (parts.length === 0) return '';
+  if (parts.length === 1) return `color:${SPEED_COLORS[parts[0]]};`;
+  // blended tier e.g. "Green/Yellow" -> split gradient text
+  const c1 = SPEED_COLORS[parts[0]], c2 = SPEED_COLORS[parts[1]];
+  return `background:linear-gradient(90deg, ${c1} 50%, ${c2} 50%); -webkit-background-clip:text; background-clip:text; color:transparent;`;
+}
+
+function splitNotes(text) {
+  if (!text) return [];
+  return String(text).split(',').map(s => s.trim()).filter(Boolean);
+}
+
+function oppNotesHtml(h) {
+  const attackList = splitNotes(h.attack);
+  const avoidList = splitNotes(h.avoid);
+  const attackNotes = attackList.length ? `<div class="opp-note attack">Attack: ${attackList.join(', ')}</div>` : '';
+  const avoidNotes = avoidList.length ? `<div class="opp-note avoid">Avoid: ${avoidList.join(', ')}</div>` : '';
+  if (!attackList.length && !avoidList.length) {
+    return `<div class="opp-note-empty">No scouting notes yet.</div>`;
+  }
+  return `<div class="opp-notes">${attackNotes}${avoidNotes}</div>`;
+}
+
+let oppLineupState = Array.from({ length: 9 }, () => ({ player: '' }));
+
+function updateOppLineupSlot(i, value) {
+  oppLineupState[i].player = value;
+  renderOppLineupSlots();
+}
+
+function clearOppLineupSlot(i) {
+  oppLineupState[i] = { player: '' };
+  renderOppLineupSlots();
+}
+
+let oppLineupDragIndex = null;
+let oppLineupDragMoveHandler = null;
+let oppLineupDragUpHandler = null;
+
+function startOppLineupDrag(e, i) {
+  e.preventDefault();
+  oppLineupDragIndex = i;
+  const slots = document.querySelectorAll('#opplineup-slots .lineup-slot');
+  if (slots[i]) slots[i].classList.add('dragging');
+
+  oppLineupDragMoveHandler = (ev) => {
+    const el = document.elementFromPoint(ev.clientX, ev.clientY);
+    const slotEl = el && el.closest('.lineup-slot');
+    document.querySelectorAll('#opplineup-slots .lineup-slot').forEach(s => s.classList.remove('drag-over'));
+    if (slotEl) slotEl.classList.add('drag-over');
+  };
+
+  oppLineupDragUpHandler = (ev) => {
+    const el = document.elementFromPoint(ev.clientX, ev.clientY);
+    const slotEl = el && el.closest('.lineup-slot');
+    window.removeEventListener('pointermove', oppLineupDragMoveHandler);
+    window.removeEventListener('pointerup', oppLineupDragUpHandler);
+    document.querySelectorAll('#opplineup-slots .lineup-slot').forEach(s => s.classList.remove('dragging', 'drag-over'));
+
+    if (slotEl) {
+      const targetIndex = parseInt(slotEl.dataset.index, 10);
+      if (!isNaN(targetIndex) && targetIndex !== oppLineupDragIndex) {
+        const [moved] = oppLineupState.splice(oppLineupDragIndex, 1);
+        oppLineupState.splice(targetIndex, 0, moved);
+        renderOppLineupSlots();
+      }
+    }
+    oppLineupDragIndex = null;
+  };
+
+  window.addEventListener('pointermove', oppLineupDragMoveHandler);
+  window.addEventListener('pointerup', oppLineupDragUpHandler);
+}
+
+function renderOppLineupSlots() {
+  const el = document.getElementById('opplineup-slots');
+  if (!oppHitters2026 || oppHitters2026.length === 0) {
+    el.innerHTML = emptyState('🎯', 'No opposing lineup data loaded yet',
+      'Fill in the "[Opponent] Opposing Lineup" sheet and regenerate — they\'ll show up here.');
+    return;
+  }
+
+  const roster = oppHitters2026.slice().sort((a, b) => (a.number || 999) - (b.number || 999));
+
+  el.innerHTML = oppLineupState.map((slot, i) => {
+    const h = roster.find(x => x.name === slot.player);
+    const playerOpts = '<option value="">— empty —</option>' + roster.map(r =>
+      `<option value="${r.name}" ${r.name === slot.player ? 'selected' : ''}>${r.number ? '#' + r.number + ' ' : ''}${r.name}</option>`
+    ).join('');
+
+    return `
+      <div class="lineup-slot opp-slot" data-index="${i}">
+        <div class="lineup-slot-head">
+          <span class="lineup-drag-handle" onpointerdown="startOppLineupDrag(event, ${i})" title="Drag to reorder">≡</span>
+          <div class="lineup-order-badge">${i + 1}</div>
+          <select class="lineup-player-select" onchange="updateOppLineupSlot(${i}, this.value)">
+            ${playerOpts}
+          </select>
+          <button class="lineup-icon-btn" style="margin-left:auto;" onclick="clearOppLineupSlot(${i})" title="Clear slot">✕</button>
+        </div>
+        ${h ? `
+          <div class="opp-slot-name-row">
+            <span class="opp-name-highlight" style="${speedTextStyle(h.speed)}">${h.name}</span>
+            ${h.number ? `<span class="opp-num-badge">#${h.number}</span>` : ''}
+            ${h.bats ? `<span class="opp-bats-badge">${h.bats}</span>` : ''}
+          </div>
+          ${oppNotesHtml(h)}
+        ` : ''}
+      </div>`;
+  }).join('');
+}
+
+// ═══════════════════════ OPPOSING PITCHERS ═══════════════════════════════
+function oppBulletList(notes) {
+  if (!notes || !notes.length) return `<div class="opp-note-empty">No notes logged.</div>`;
+  return `<div class="opp-bullet-list">${notes.map(n => `<div class="opp-bullet-item">${n}</div>`).join('')}</div>`;
+}
+
+function oppPitcherCard(p) {
+  const throwsCls = (p.throws || '').toUpperCase().startsWith('L') ? 'lhp' : '';
+  return `
+    <div class="opp-pitcher-card">
+      <div class="opp-card-head">
+        <div class="opp-name-wrap">
+          ${p.number ? `<span class="opp-num-badge">#${p.number}</span>` : ''}
+          <span class="player-name">${p.name}</span>
+          ${p.throws ? `<span class="opp-throws-badge ${throwsCls}">${p.throws}</span>` : ''}
+        </div>
+      </div>
+      ${p.topNote ? `<div class="opp-top-note">${p.topNote}</div>` : ''}
+      ${p.pitchMix ? `<div class="opp-pitchmix-line"><span class="opp-pitchmix-label">Pitch Mix</span>${p.pitchMix}</div>` : ''}
+      <div class="stat-row" style="margin-top:10px;">
+        ${p.numPitches ? statChip('# Pitches', fmt(p.numPitches)) : ''}
+        ${p.velo ? statChip('Sits/Tops', p.velo) : ''}
+        ${p.firstPitch ? statChip('1st Pitch', p.firstPitch) : ''}
+        ${p.twoStrikes ? statChip('2-Strike', p.twoStrikes) : ''}
+        ${p.hitterAhead ? statChip('Hitter Ahead', p.hitterAhead) : ''}
+        ${p.pitcherAhead ? statChip('Pitcher Ahead', p.pitcherAhead) : ''}
+      </div>
+      <div class="split-cols" style="margin-top:12px;">
+        <div class="split-block">
+          <div class="split-label vs-lhp">vs LHH</div>
+          ${oppBulletList(p.lhhNotes)}
+        </div>
+        <div class="split-block">
+          <div class="split-label vs-rhp">vs RHH</div>
+          ${oppBulletList(p.rhhNotes)}
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderOppPitchers() {
+  const listEl = document.getElementById('opppitchers-list');
+  const search = (document.getElementById('opppitchers-search').value || '').trim().toLowerCase();
+
+  if (!oppPitchers2026 || oppPitchers2026.length === 0) {
+    listEl.innerHTML = emptyState('🎯', 'No opposing pitcher data loaded yet',
+      'Fill in the "[Opponent] Opposing Pitchers" sheet and regenerate — they\'ll show up here.');
+    return;
+  }
+
+  const rows = oppPitchers2026
+    .filter(p => p.name.toLowerCase().includes(search))
+    .slice()
+    .sort((a, b) => (a.number || 999) - (b.number || 999));
+
+  if (rows.length === 0) {
+    listEl.innerHTML = emptyState('🔎', 'No matches', 'Try a different search.');
+    return;
+  }
+
+  listEl.innerHTML = rows.map(oppPitcherCard).join('');
 }
 
 // ═══════════════════════ LINEUP BUILDER ═══════════════════════════════════
@@ -2126,10 +2893,13 @@ function renderLineupSlots() {
 renderHitters();
 renderPitchers();
 renderLeverage();
+renderHHI();
 renderBackstop();
 renderParkTabs();
 renderParkList();
 renderLineupSlots();
+renderOppLineupSlots();
+renderOppPitchers();
 </script>
 
 </body>
